@@ -1,0 +1,637 @@
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cookie Clicker Replica</title>
+    <style>
+        :root {
+            --bg-dark: #1a0a05;
+            --panel-bg: #161616;
+            --border-color: #4d4d4d;
+            --text-gold: #ecc606;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: "Merriweather", Georgia, serif;
+            background-color: var(--bg-dark);
+            color: white;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        #game-container {
+            display: grid;
+            grid-template-columns: 310px 1fr 310px;
+            height: 100vh;
+            background: url('https://orteil.dashnet.org/cookieclicker/img/bgBlue.jpg');
+        }
+
+        /* LEFT PANEL: The Cookie */
+        .left-panel {
+            background: rgba(0, 0, 0, 0.4) url('https://orteil.dashnet.org/cookieclicker/img/panelGrad.png') repeat-x bottom;
+            border-right: 4px solid #5d4c3a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        #bakery-name {
+            font-size: 1.4rem;
+            text-shadow: 2px 2px 2px black;
+            margin-bottom: 5px;
+            background: rgba(0,0,0,0.5);
+            padding: 2px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        #bakery-name:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        #cookie-count-container {
+            background: rgba(0,0,0,0.5);
+            width: 100%;
+            padding: 10px 0;
+            margin-bottom: 20px;
+            border-top: 2px solid #5d4c3a;
+            border-bottom: 2px solid #5d4c3a;
+        }
+
+        #cookie-count {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+        }
+
+        #stats-container {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-top: 5px;
+        }
+
+        .big-cookie-container {
+            position: relative;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        #big-cookie {
+            width: 200px;
+            height: 200px;
+            cursor: pointer;
+            transition: transform 0.05s linear;
+            filter: drop-shadow(0 0 10px rgba(0,0,0,0.8));
+        }
+
+        #big-cookie:active {
+            transform: scale(0.95);
+        }
+
+        /* Milk Visual */
+        .milk-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 15%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .milk {
+            position: absolute;
+            bottom: 0;
+            width: 200%;
+            height: 100%;
+            background: url('https://orteil.dashnet.org/cookieclicker/img/milk.png');
+            background-repeat: repeat-x;
+            animation: milkWave 4s linear infinite;
+        }
+
+        @keyframes milkWave {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* CENTER PANEL */
+        .center-panel {
+            display: flex;
+            flex-direction: column;
+            background: rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .news-ticker {
+            height: 30px;
+            background: rgba(0,0,0,0.8);
+            border-bottom: 2px solid #5d4c3a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 15px;
+            font-size: 0.85rem;
+            font-style: italic;
+            color: #ccc;
+        }
+
+        .visual-area {
+            flex-grow: 1;
+            background: url('https://orteil.dashnet.org/cookieclicker/img/panelGrad.png') repeat-x bottom;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Achievement Banner Styles (Updated for real feel) */
+        #banner-overlay {
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 500px;
+            background: #4d3a2a url('https://orteil.dashnet.org/cookieclicker/img/darkNoise.jpg');
+            border: 4px double var(--text-gold);
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.8), inset 0 0 15px rgba(0,0,0,0.5);
+            transition: top 0.6s cubic-bezier(0.1, 0.9, 0.2, 1);
+            z-index: 1000;
+            border-radius: 6px;
+        }
+
+        #banner-overlay.show {
+            top: 15px;
+        }
+
+        .banner-icon {
+            width: 54px;
+            height: 54px;
+            margin-right: 15px;
+            border: 2px solid #222;
+            background: #111;
+            padding: 2px;
+            box-shadow: 0 0 4px black;
+        }
+
+        .banner-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .banner-title {
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px black;
+            letter-spacing: 1px;
+        }
+
+        .banner-desc {
+            font-size: 0.85rem;
+            color: var(--text-gold);
+            font-style: italic;
+        }
+
+        /* RIGHT PANEL: Store */
+        .right-panel {
+            background: #191919 url('https://orteil.dashnet.org/cookieclicker/img/bgBlack.jpg');
+            border-left: 4px solid #5d4c3a;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .section-header {
+            background: url('https://orteil.dashnet.org/cookieclicker/img/darkNoise.jpg');
+            padding: 8px;
+            font-weight: bold;
+            border-bottom: 2px solid #5d4c3a;
+            text-align: center;
+            color: var(--text-gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reset-btn {
+            font-size: 0.7rem;
+            padding: 2px 5px;
+            background: #444;
+            border: 1px solid #666;
+            color: #aaa;
+            cursor: pointer;
+        }
+
+        .store-item {
+            display: flex;
+            padding: 4px;
+            border-bottom: 2px solid #5d4c3a;
+            cursor: pointer;
+            position: relative;
+            background: rgba(0,0,0,0.4);
+            height: 64px;
+        }
+
+        .store-item:hover:not(.disabled) {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .store-item.disabled {
+            filter: brightness(0.4) grayscale(1);
+            cursor: not-allowed;
+        }
+
+        .item-icon {
+            width: 64px;
+            height: 64px;
+            background-size: 64px 64px;
+            margin-right: 10px;
+            image-rendering: pixelated;
+        }
+
+        .item-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .item-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 1px black;
+        }
+
+        .item-price {
+            font-size: 0.9rem;
+            color: #6f6;
+        }
+
+        .item-count {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.8rem;
+            color: rgba(255,255,255,0.15);
+            font-weight: bold;
+        }
+
+        /* Floating Numbers (Now inside the cookie panel) */
+        .floating-text {
+            position: absolute;
+            color: white;
+            font-weight: bold;
+            pointer-events: none;
+            animation: floatUp 0.8s ease-out forwards;
+            text-shadow: 0 0 3px black;
+            z-index: 1000;
+            font-size: 1.4rem;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-120px) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-container">
+        <!-- LEFT -->
+        <div class="left-panel" id="click-panel">
+            <div id="bakery-name" onclick="renameBakery()">Orteil's Bakery</div>
+            <div id="cookie-count-container">
+                <div id="cookie-count">0 cookies</div>
+                <div id="stats-container">
+                    <span id="cookies-per-second">per second: 0</span><br />
+                    <span id="cookies-per-click">per click: 1</span>
+                </div>
+            </div>
+            
+            <div class="big-cookie-container">
+                <img id="big-cookie" src="https://orteil.dashnet.org/cookieclicker/img/perfectCookie.png" alt="Big Cookie" />
+            </div>
+
+            <div class="milk-container" style="height: 15%;">
+                <div class="milk"></div>
+            </div>
+        </div>
+
+        <!-- CENTER -->
+        <div class="center-panel">
+            <div class="news-ticker" id="news-ticker">"Scientist: 'Cookies may be the key to universal peace.'"</div>
+            <div class="visual-area">
+                <!-- Achievement Banner -->
+                <div id="banner-overlay">
+                    <img id="banner-icon" class="banner-icon" src="" alt="icon" />
+                    <div class="banner-text">
+                        <span id="banner-title" class="banner-title">Achievement Unlocked</span>
+                        <span id="banner-desc" class="banner-desc">You bought your first Grandma.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right-panel">
+            <div class="section-header">
+                <span>Store</span>
+                <button class="reset-btn" onclick="resetGame()">Reset</button>
+            </div>
+            <div id="store-container"><div class="store-item disabled" id="item-0">
+                    <img src="https://orteil.dashnet.org/cookieclicker/img/cursor.png" class="item-icon" />
+                    <div class="item-info">
+                        <div class="item-name">Cursor</div>
+                        <div class="item-price" id="price-0">15</div>
+                    </div>
+                    <div class="item-count" id="count-0">0</div>
+                </div><div class="store-item disabled" id="item-1">
+                    <img src="https://orteil.dashnet.org/cookieclicker/img/grandma.png" class="item-icon" />
+                    <div class="item-info">
+                        <div class="item-name">Grandma</div>
+                        <div class="item-price" id="price-1">100</div>
+                    </div>
+                    <div class="item-count" id="count-1">0</div>
+                </div><div class="store-item disabled" id="item-2">
+                    <img src="https://orteil.dashnet.org/cookieclicker/img/farm.png" class="item-icon" />
+                    <div class="item-info">
+                        <div class="item-name">Farm</div>
+                        <div class="item-price" id="price-2">1,100</div>
+                    </div>
+                    <div class="item-count" id="count-2">0</div>
+                </div><div class="store-item disabled" id="item-3">
+                    <img src="https://orteil.dashnet.org/cookieclicker/img/mine.png" class="item-icon" />
+                    <div class="item-info">
+                        <div class="item-name">Mine</div>
+                        <div class="item-price" id="price-3">12,000</div>
+                    </div>
+                    <div class="item-count" id="count-3">0</div>
+                </div><div class="store-item disabled" id="item-4">
+                    <img src="https://orteil.dashnet.org/cookieclicker/img/factory.png" class="item-icon" />
+                    <div class="item-info">
+                        <div class="item-name">Factory</div>
+                        <div class="item-price" id="price-4">130,000</div>
+                    </div>
+                    <div class="item-count" id="count-4">0</div>
+                </div><div class="store-item disabled" id="item-5">
+                    <img src="https://orteil.dashnet.org/cookieclicker/img/bank.png" class="item-icon" />
+                    <div class="item-info">
+                        <div class="item-name">Bank</div>
+                        <div class="item-price" id="price-5">1.400 million</div>
+                    </div>
+                    <div class="item-count" id="count-5">0</div>
+                </div><div class="store-item disabled" id="item-6">
+                    <img src="https://orteil.dashnet.org/cookieclicker/img/temple.png" class="item-icon" />
+                    <div class="item-info">
+                        <div class="item-name">Temple</div>
+                        <div class="item-price" id="price-6">20.000 million</div>
+                    </div>
+                    <div class="item-count" id="count-6">0</div>
+                </div><div class="store-item disabled" id="item-7">
+                    <img src="https://orteil.dashnet.org/cookieclicker/img/wizardtower.png" class="item-icon" />
+                    <div class="item-info">
+                        <div class="item-name">Wizard Tower</div>
+                        <div class="item-price" id="price-7">330.000 million</div>
+                    </div>
+                    <div class="item-count" id="count-7">0</div>
+                </div><div class="store-item disabled" id="item-8">
+                    <img src="https://orteil.dashnet.org/cookieclicker/img/shipment.png" class="item-icon" />
+                    <div class="item-info">
+                        <div class="item-name">Shipment</div>
+                        <div class="item-price" id="price-8">5.100 billion</div>
+                    </div>
+                    <div class="item-count" id="count-8">0</div>
+                </div></div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+    //<![CDATA[
+        const BUILDING_DATA = [
+            { id: 0, name: 'Cursor', basePrice: 15, baseCps: 0.1, icon: 'https://orteil.dashnet.org/cookieclicker/img/cursor.png' },
+            { id: 1, name: 'Grandma', basePrice: 100, baseCps: 1, icon: 'https://orteil.dashnet.org/cookieclicker/img/grandma.png' },
+            { id: 2, name: 'Farm', basePrice: 1100, baseCps: 8, icon: 'https://orteil.dashnet.org/cookieclicker/img/farm.png' },
+            { id: 3, name: 'Mine', basePrice: 12000, baseCps: 47, icon: 'https://orteil.dashnet.org/cookieclicker/img/mine.png' },
+            { id: 4, name: 'Factory', basePrice: 130000, baseCps: 260, icon: 'https://orteil.dashnet.org/cookieclicker/img/factory.png' },
+            { id: 5, name: 'Bank', basePrice: 1400000, baseCps: 1400, icon: 'https://orteil.dashnet.org/cookieclicker/img/bank.png' },
+            { id: 6, name: 'Temple', basePrice: 20000000, baseCps: 7800, icon: 'https://orteil.dashnet.org/cookieclicker/img/temple.png' },
+            { id: 7, name: 'Wizard Tower', basePrice: 330000000, baseCps: 44000, icon: 'https://orteil.dashnet.org/cookieclicker/img/wizardtower.png' },
+            { id: 8, name: 'Shipment', basePrice: 5100000000, baseCps: 260000, icon: 'https://orteil.dashnet.org/cookieclicker/img/shipment.png' }
+        ];
+
+        let state = {
+            bakeryName: "Orteil's Bakery",
+            cookies: 0,
+            totalCookiesEarned: 0,
+            counts: Array(BUILDING_DATA.length).fill(0),
+            unlocked: Array(BUILDING_DATA.length).fill(false),
+            cps: 0,
+            cpc: 1,
+            lastTick: Date.now()
+        };
+
+        const newsQuotes = [
+            "Your cookies are popular in the neighborhood.",
+            "A local grandma has started helping you bake.",
+            "News: Cookie shortage reported nationwide!",
+            "Scientist: 'Cookies may be the key to universal peace.'",
+            "The world smells slightly more like vanilla today.",
+            "You decide to open a bakery on the moon.",
+            "Local news: 'Mystery baker provides snacks for entire school.'",
+            "Economists suggest replacing gold with chocolate chips."
+        ];
+
+        function loadGame() {
+            const saved = localStorage.getItem('cookie_clicker_save_classic');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    state.bakeryName = parsed.bakeryName || "Orteil's Bakery";
+                    state.cookies = parsed.cookies || 0;
+                    state.totalCookiesEarned = parsed.totalCookiesEarned || 0;
+                    state.counts = parsed.counts || Array(BUILDING_DATA.length).fill(0);
+                    state.unlocked = parsed.unlocked || Array(BUILDING_DATA.length).fill(false);
+                    updateStats();
+                } catch(e) { console.error(e); }
+            }
+        }
+
+        function saveGame() {
+            localStorage.setItem('cookie_clicker_save_classic', JSON.stringify({
+                bakeryName: state.bakeryName,
+                cookies: state.cookies,
+                totalCookiesEarned: state.totalCookiesEarned,
+                counts: state.counts,
+                unlocked: state.unlocked
+            }));
+        }
+
+        function showBanner(title, descText, iconUrl) {
+            const banner = document.getElementById('banner-overlay');
+            const icon = document.getElementById('banner-icon');
+            const titleEl = document.getElementById('banner-title');
+            const desc = document.getElementById('banner-desc');
+            
+            icon.src = iconUrl;
+            titleEl.innerText = title;
+            desc.innerText = descText;
+            
+            banner.classList.add('show');
+            setTimeout(() => {
+                banner.classList.remove('show');
+            }, 4500);
+        }
+
+        function renameBakery() {
+            const newName = prompt("What is your bakery's name?", state.bakeryName);
+            if (newName && newName.trim().length > 0) {
+                state.bakeryName = newName.trim();
+                if (!state.bakeryName.toLowerCase().endsWith("bakery")) {
+                    state.bakeryName += "'s Bakery";
+                }
+                updateUI();
+                saveGame();
+            }
+        }
+
+        function resetGame() {
+            if (confirm("Reset everything?")) {
+                localStorage.removeItem('cookie_clicker_save_classic');
+                location.reload();
+            }
+        }
+
+        function formatNumber(num) {
+            if (num >= 1000000000000) return (num / 1000000000000).toFixed(3) + ' trillion';
+            if (num >= 1000000000) return (num / 1000000000).toFixed(3) + ' billion';
+            if (num >= 1000000) return (num / 1000000).toFixed(3) + ' million';
+            return Math.floor(num).toLocaleString();
+        }
+
+        function initStore() {
+            const container = document.getElementById('store-container');
+            container.innerHTML = '';
+            BUILDING_DATA.forEach((b, i) => {
+                const item = document.createElement('div');
+                item.className = 'store-item disabled';
+                item.id = `item-${i}`;
+                item.onclick = () => buyBuilding(i);
+                item.innerHTML = `
+                    <img src="${b.icon}" class="item-icon" />
+                    <div class="item-info">
+                        <div class="item-name">${b.name}</div>
+                        <div class="item-price" id="price-${i}">${formatNumber(b.basePrice)}</div>
+                    </div>
+                    <div class="item-count" id="count-${i}">0</div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function handleCookieClick(e) {
+            const val = state.cpc;
+            state.cookies += val;
+            state.totalCookiesEarned += val;
+            
+            // Show +Number at exact mouse position
+            createFloatingText(e.clientX, e.clientY, `+${formatNumber(val)}`);
+            
+            updateUI();
+        }
+
+        function createFloatingText(x, y, text) {
+            const el = document.createElement('div');
+            el.className = 'floating-text';
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+            el.innerText = text;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 800);
+        }
+
+        function buyBuilding(index) {
+            const b = BUILDING_DATA[index];
+            const price = Math.floor(b.basePrice * Math.pow(1.15, state.counts[index]));
+            if (state.cookies >= price) {
+                state.cookies -= price;
+                state.counts[index]++;
+                
+                // Show banner if first of its kind
+                if (!state.unlocked[index]) {
+                    state.unlocked[index] = true;
+                    showBanner("New Discovery!", `You purchased your first ${b.name}.`, b.icon);
+                }
+
+                updateStats();
+                updateUI();
+                saveGame();
+            }
+        }
+
+        function updateStats() {
+            state.cps = BUILDING_DATA.reduce((acc, b, i) => acc + (state.counts[i] * b.baseCps), 0);
+            // Click power is 1 + 10% of CPS
+            state.cpc = Math.max(1, 1 + (state.cps * 0.1));
+        }
+
+        function updateUI() {
+            document.getElementById('bakery-name').innerText = state.bakeryName;
+            document.getElementById('cookie-count').innerText = `${formatNumber(state.cookies)} cookies`;
+            document.getElementById('cookies-per-second').innerText = `per second: ${formatNumber(state.cps)}`;
+            document.getElementById('cookies-per-click').innerText = `per click: ${formatNumber(state.cpc)}`;
+
+            BUILDING_DATA.forEach((b, i) => {
+                const price = Math.floor(b.basePrice * Math.pow(1.15, state.counts[i]));
+                const itemEl = document.getElementById(`item-${i}`);
+                document.getElementById(`price-${i}`).innerText = formatNumber(price);
+                document.getElementById(`count-${i}`).innerText = state.counts[i];
+                if (state.cookies >= price) itemEl.classList.remove('disabled');
+                else itemEl.classList.add('disabled');
+            });
+
+            const milkH = Math.min(15 + (state.totalCookiesEarned / 1000000) * 5, 65);
+            document.querySelector('.milk-container').style.height = milkH + '%';
+        }
+
+        function loop() {
+            const now = Date.now();
+            const delta = (now - state.lastTick) / 1000;
+            state.lastTick = now;
+            if (state.cps > 0) {
+                const earned = state.cps * delta;
+                state.cookies += earned;
+                state.totalCookiesEarned += earned;
+                updateUI();
+            }
+            requestAnimationFrame(loop);
+        }
+
+        setInterval(saveGame, 30000);
+        setInterval(() => {
+            document.getElementById('news-ticker').innerText = `"${newsQuotes[Math.floor(Math.random()*newsQuotes.length)]}"`;
+        }, 10000);
+
+        window.onload = () => {
+            loadGame();
+            initStore();
+            updateUI();
+            loop();
+            document.getElementById('big-cookie').addEventListener('mousedown', handleCookieClick);
+        };
+    //]]>
+    </script>
+</body>
+</html>

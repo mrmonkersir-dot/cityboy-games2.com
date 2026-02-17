@@ -1,0 +1,157 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <title>Play Emoji Kitchen Game Online!</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="robots" content="noindex, nofollow, noodp, noydir" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta http-equiv="Content-Language" content="en-US" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700&amp;display=swap" rel="stylesheet" />
+
+  <style type="text/css">
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Nunito", sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #16181e;
+    }
+
+    .before-playing {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .blur-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('/data/image/game/emoji-kitchen.jpg');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      filter: blur(8px);
+      opacity: 0.5;
+      z-index: -1;
+    }
+
+    .preload-before-playing {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .image-thumbnail-playing img {
+      border-radius: 8px;
+      box-shadow: 0 0 1rem 0 #ffffff;
+    }
+
+    .game__title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .title-game-playing span {
+      display: block;
+      margin-top: 10px;
+      padding: 0.8em 3em;
+      border-radius: 999px;
+      background-color: rgb(104, 66, 255);
+      color: #ffffff;
+      font-size: 1.3em;
+      font-weight: bold;
+      cursor: pointer;
+      animation: pulsePopOut 1s infinite;
+    }
+
+    @keyframes pulsePopOut {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(104,66,255,0.3);
+      }
+      20% {
+        transform: scale(1.08);
+        box-shadow: 0 0 35px rgba(104,66,255,0.5);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(104,66,255,0.3);
+      }
+    }
+
+    iframe.iframe-default {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="before-playing" id="preloading-game">
+    <div class="blur-background"></div>
+    <div class="preload-before-playing">
+      <div class="image-thumbnail-playing" onclick="start_game_frame();">
+        <img src="/cache/data/image/game/emoji-kitchen-h196x110.webp"
+             width="196"
+             height="110"
+             alt="Emoji Kitchen"
+             title="Emoji Kitchen" />
+      </div>
+      <div class="game__title">Emoji Kitchen</div>
+      <div class="title-game-playing">
+        <span onclick="start_game_frame();">Play Now</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+    function start_game_frame() {
+      var frame_game = document.createElement('iframe');
+      frame_game.setAttribute('id', 'iframehtml5');
+      frame_game.setAttribute('class', 'iframe-default');
+      frame_game.setAttribute('src', 'https://emojikitchen.com/');
+      frame_game.setAttribute('scrolling', 'no');
+      frame_game.setAttribute('allowfullscreen', 'allowfullscreen');
+
+      var preload = document.getElementById('preloading-game');
+      if (preload) {
+        preload.parentNode.removeChild(preload);
+      }
+
+      document.body.appendChild(frame_game);
+      frame_game.focus();
+    }
+  </script>
+</body>
+</html>

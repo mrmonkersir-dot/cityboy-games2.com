@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+  <title>CityBoy Games</title>
+  <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style type="text/css">
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background-image: url("https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    /* TOP BAR */
+    #topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 48px;
+      background: rgba(0,0,0,0.75);
+      display: flex;
+      align-items: center;
+      padding-left: 80px;
+      z-index: 9998;
+    }
+
+    #topbar button {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: #ffffff;
+      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #topbar button:hover {
+      background: rgba(120,200,255,0.45);
+    }
+
+    /* PANIC BUTTON */
+    .panic {
+      position: fixed;
+      top: 8px;
+      left: 12px;
+      background: #ffffff;
+      color: #000000;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      text-decoration: none;
+      font-weight: bold;
+      z-index: 9999;
+    }
+
+    .panic:hover {
+      background: #e6e6e6;
+    }
+
+    /* DESCRIPTION POPUP */
+    #descriptionBox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.75);
+      z-index: 10000;
+    }
+
+    .description-content {
+      max-width: 540px;
+      margin: 90px auto;
+      background: rgba(15,23,32,0.95);
+      padding: 26px;
+      border-radius: 18px;
+      box-shadow: 0 0 30px rgba(120,200,255,0.4);
+    }
+
+    .description-content h2 {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .description-content p {
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .description-content button {
+      display: block;
+      margin: 16px auto 0 auto;
+      padding: 8px 18px;
+      border-radius: 10px;
+      border: none;
+      background: #3fa9f5;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(0,0,0,0.45);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.6);
+      max-width: 720px;
+      width: 90%;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      font-size: 40px;
+      letter-spacing: 2px;
+      text-shadow: 0 0 15px #7df9ff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .game-btn {
+      padding: 14px 0;
+      border-radius: 14px;
+      border: none;
+      background: rgba(255,255,255,0.15);
+      color: #ffffff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .game-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .small {
+      font-size: 15px;
+      padding: 12px 0;
+    }
+  </style>
+
+  <script type="text/javascript">
+    function openGame(page) {
+      var pass = prompt("Enter password:");
+      if (pass === "4096") {
+        window.location.href = page;
+      } else {
+        alert("Wrong password.");
+      }
+    }
+
+    function toggleDescription() {
+      var box = document.getElementById("descriptionBox");
+      if (box.style.display === "block") {
+        box.style.display = "none";
+      } else {
+        box.style.display = "block";
+      }
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- PANIC BUTTON -->
+  <a class="panic" href="https://www.google.com">PANIC</a>
+
+  <!-- TOP BAR -->
+  <div id="topbar">
+    <button type="button" onclick="toggleDescription()">Description</button>
+  </div>
+
+  <!-- DESCRIPTION POPUP -->
+  <div id="descriptionBox">
+    <div class="description-content">
+      <h2>Description</h2>
+      <p>This is my game hub. The name is kind of buns right now, but it doesn't matter.</p>
+      <p>If you end up getting my website, do not give it to anyone. If you do, I will just change the password to the games and you won’t have it anymore.</p>
+      <p>If you want a new game on here, I will try to add it. No promises, but I will try.</p>
+      <p>If you want the website, you have to get me 2 things from the snack bar. Doesn’t matter when, but you have to. Or you could give me $4, but the other option is smarter.</p>
+      <button type="button" onclick="toggleDescription()">Close</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>CityBoy-Games</h1>
+
+    <div class="grid">
+      <button class="game-btn" onclick="openGame('game1.xhtml')">Cookie Clicker</button>
+      <button class="game-btn" onclick="openGame('game2.xhtml')">Mr Flip</button>
+      <button class="game-btn" onclick="openGame('game3.xhtml')">Drive Mad</button>
+
+      <button class="game-btn" onclick="openGame('game4.xhtml')">Hockey Random</button>
+      <button class="game-btn" onclick="openGame('game5.xhtml')">2048 Italian Brainrot</button>
+      <button class="game-btn" onclick="openGame('game6.xhtml')">Tube Fall</button>
+
+      <button class="game-btn" onclick="openGame('game7.xhtml')">Brain Lines</button>
+      <button class="game-btn" onclick="openGame('game8.xhtml')">Speed Shooter</button>
+      <button class="game-btn" onclick="openGame('game9.xhtml')">Snow Road 3D</button>
+
+      <button class="game-btn small" onclick="openGame('game10.xhtml')">Emoji Kitchen</button>
+      <button class="game-btn small" onclick="openGame('game11.xhtml')">Escape Road City</button>
+      <button class="game-btn small" onclick="openGame('game12.xhtml')">Ragdoll Hit Stickman</button>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <title>Play 2048 Italian Brainrot Game Online!</title>
+
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta http-equiv="Content-Language" content="en-US" />
+  <meta name="robots" content="noindex, nofollow, noodp, noydir" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <style type="text/css">
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #16181e;
+      overflow: hidden;
+    }
+
+    .before-playing {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-color: #16181e;
+    }
+
+    .blur-background {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-image: url('/upload/imgs/2048italian3.png');
+      background-size: cover;
+      background-position: center;
+      filter: blur(5px);
+      opacity: 0.7;
+      z-index: -1;
+    }
+
+    .preload-before-playing {
+      width: 100%;
+      height: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .image-thumbnail-playing {
+      width: 180px;
+      height: 180px;
+      cursor: pointer;
+    }
+
+    .image-thumbnail-playing img {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.3);
+    }
+
+    .title-game-playing {
+      margin-top: 20px;
+    }
+
+    .title-game-playing button {
+      padding: 20px 36px;
+      font-size: 24px;
+      font-weight: bold;
+      background-color: #f8cb00;
+      color: #222326;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: transform 0.2s ease;
+    }
+
+    .title-game-playing button:hover {
+      transform: scale(1.1);
+    }
+
+    .title-game-playing svg {
+      width: 28px;
+      height: 28px;
+      margin-left: 10px;
+      fill: #222326;
+    }
+
+    iframe {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="before-playing" id="preloading-game">
+    <div class="blur-background"></div>
+    <div class="preload-before-playing">
+      <div class="image-thumbnail-playing" onclick="start_game_frame();">
+        <img src="/upload/cache/upload/imgs/2048italian3-m180x180.png" alt="2048 Italian Brainrot" />
+      </div>
+      <div class="title-game-playing">
+        <button type="button" onclick="start_game_frame();">
+          Play Now
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 15.0657V8.93426C10 8.53491 10.4451 8.29671 10.7773 8.51823L15.376 11.584C15.6728 11.7819 15.6728 12.2181 15.376 12.416L10.7774 15.4818C10.4451 15.7033 10 15.4651 10 15.0657Z" />
+            <path d="M12 2C6.477 2 2 6.477 2 12C2 17.523 6.477 22 12 22C17.523 22 22 17.523 22 12C22 6.477 17.523 2 12 2Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+  //<![CDATA[
+    function start_game_frame() {
+      var preload = document.getElementById('preloading-game');
+      if (preload) {
+        preload.parentNode.removeChild(preload);
+      }
+
+      var iframe = document.createElement('iframe');
+      iframe.setAttribute('src', 'https://game.azgame.io/2048-italian-brainrot/');
+      iframe.setAttribute('allowfullscreen', 'allowfullscreen');
+      iframe.setAttribute('allow', 'autoplay; fullscreen; gamepad; clipboard-write');
+      document.body.appendChild(iframe);
+      iframe.focus();
+    }
+
+    document.addEventListener('click', function () {
+      if (window.parent) {
+        window.parent.postMessage('iframeClick', '*');
+      }
+    }, false);
+  //]]>
+  </script>
+
+  <script type="text/javascript" src="/themes/azgames.io_v2/rs/js/gm-storage.js"></script>
+</body>
+</html>
